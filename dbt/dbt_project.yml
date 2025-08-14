@@ -1,0 +1,39 @@
+name: "revguard"
+version: "1.0"
+config-version: 2
+
+# Ce profil doit exister dans dbt/profiles.yml
+profile: "revguard_snowflake"
+
+# Emplacements standard
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+# Dossiers générés par dbt
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+# (optionnel) pour dbt_utils et co.
+dispatch:
+  - macro_namespace: dbt_utils
+    search_order: ["dbt", "dbt_utils"]
+
+# Par défaut on laisse dbt utiliser le schema du profil (ex: FEATURES)
+models:
+  revguard:
+    +materialized: view
+
+    # Tous les modèles du dossier models/features/
+    # iront dans le schéma défini par le profil (ne PAS remettre +schema ici)
+    features:
+      +materialized: view
+
+    # Les modèles du dossier models/marts/
+    # sont matérialisés en table et vont dans le schéma MARTS
+    marts:
+      +materialized: table
+      +schema: "MARTS"

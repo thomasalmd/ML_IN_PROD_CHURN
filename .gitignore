@@ -1,0 +1,93 @@
+# -----------------------------
+# OS / IDE
+# -----------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.code-workspace
+
+# -----------------------------
+# Python / Build / Tests
+# -----------------------------
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.dylib
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# -----------------------------
+# Environnements / Secrets
+# -----------------------------
+.venv/
+venv/
+env/
+.env
+.env.*
+.kaggle/
+snowsql.config
+**/.streamlit/secrets.toml
+*.pem
+*.key
+*.cer
+*.crt
+*.pfx
+
+# -----------------------------
+# Données (ne jamais pousser)
+#   -> on garde un README pour que le dossier existe
+#   -> on autorise un sample public facultatif
+# -----------------------------
+data/
+!data/README.md
+!data/sample/**
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.7z
+*.zip
+
+# -----------------------------
+# Modèles / Artefacts (privés)
+# -----------------------------
+models/
+!models/README.md
+
+# -----------------------------
+# DVC
+#   -> on garde la conf, on ignore cache/tmp/locks
+# -----------------------------
+.dvc/cache/
+.dvc/tmp/
+*.dvc.lock
+
+# -----------------------------
+# dbt
+# -----------------------------
+dbt/target/
+dbt/dbt_packages/
+dbt/packages.lock
+# si ton profiles.yml contient des secrets, ignore-le :
+dbt/profiles.yml
+
+# -----------------------------
+# Logs / Divers
+# -----------------------------
+logs/
+*.log
+
+# -----------------------------
+# Docker
+# -----------------------------
+.dockerignore
+*.env.docker

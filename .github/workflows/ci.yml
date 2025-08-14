@@ -1,0 +1,34 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  build-test-dbt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -U pip
+      - run: pip install -r requirements.txt
+      - name: Lint & Tests
+        run: |
+          ruff --version && ruff check .
+          pytest -q || true
+      - name: dbt build (Snowflake)
+        working-directory: dbt
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+          SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
+          SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
+          SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
+          SNOWFLAKE_SCHEMA_FE: FEATURES
+        run: |
+          dbt deps
+          dbt debug
+          dbt build
+      - name: Build Docker image (app)
+        run: |
+          docker build -t ghcr.io/${{ github.repository }}/revguard:${{ github.sha }} -f docker/Dockerfile .

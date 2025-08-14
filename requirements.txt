@@ -1,0 +1,16 @@
+# App + ETL + dbt + tooling
+streamlit
+snowflake-connector-python[pandas]
+pandas>=2.1,<2.3
+numpy>=1.26,<3
+python-dotenv>=1.0,<2
+pyarrow==18.1.0
+kaggle
+azure-storage-blob>=12.18
+tqdm
+dbt-snowflake
+dvc[azure]
+pytest
+ruff
+mypy
+altair>=5,<6
